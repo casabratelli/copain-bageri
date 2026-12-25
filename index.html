@@ -158,10 +158,14 @@
             </div>
           </article>
           <article class="event" data-last-date="2027-04-14">
-            <time class="event-date" datetime="2027-01-20"><span>20</span> JAN</time>
+            <div class="event-dates" role="group" aria-label="Datum för Breathwork &amp; Breakfast">
+              <time class="event-date" datetime="2027-01-20" data-last-date="2027-01-20"><span>20</span> JAN</time>
+              <time class="event-date" datetime="2027-03-03" data-last-date="2027-03-03"><span>3</span> MAR</time>
+              <time class="event-date" datetime="2027-04-14" data-last-date="2027-04-14"><span>14</span> APR</time>
+            </div>
             <div class="event-details">
               <h3>Breathwork &amp; Breakfast</h3>
-              <p>Medveten andning och en gemensam frukost med Breathe with Ann. Under våren: 20 januari, 3 mars och 14 april.</p>
+              <p>Medveten andning och en gemensam frukost med <a href="https://www.instagram.com/breathewithann/">@breathewithann</a>.</p>
             </div>
           </article>
           <p class="events-empty" hidden>Fler tillfällen meddelas snart. Följ oss gärna på Instagram.</p>
@@ -223,15 +227,6 @@
     document.querySelectorAll('[data-last-date]').forEach(item => {
       if (item.dataset.lastDate < today) item.hidden = true;
     });
-    const dates = ['2027-01-20', '2027-03-03', '2027-04-14'];
-    const next = dates.find(date => date >= today);
-    if (next) {
-      const time = document.querySelector('.event[data-last-date="2027-04-14"] .event-date');
-      const [, month, day] = next.split('-');
-      const monthName = { '01': 'JAN', '03': 'MAR', '04': 'APR' }[month];
-      time.dateTime = next;
-      time.replaceChildren(Object.assign(document.createElement('span'), { textContent: day }), ' ' + monthName);
-    }
     const empty = document.querySelector('.events-empty');
     empty.hidden = !!document.querySelector('.event:not([hidden])');
   </script>
