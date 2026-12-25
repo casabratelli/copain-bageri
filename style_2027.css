@@ -2,6 +2,7 @@
 :root {
   --ink: #162e20;
   --green: #143522;
+  --accent-red: #762c35;
   --paper: #f7f3e8;
   --cream: #efe8d8;
   --white: #fcfaf4;
@@ -133,7 +134,7 @@ p + p { margin-top: 1em; }
 .hours > div { display: flex; justify-content: space-between; gap: 20px; padding-block: 6px; border-bottom: 1px solid #f7f3e82e; }
 .hours dt, .hours dd { margin: 0; }
 .hours dd { white-space: nowrap; text-align: right; }
-.holiday-hours { margin-bottom: 24px; }
+.holiday-hours { margin-bottom: 24px; background: var(--accent-red); color: var(--paper); padding: clamp(14px, 2vw, 22px); }
 .holiday-hours > p { margin-top: 12px; font-size: 15px; }
 .social-links { display: flex; flex-wrap: wrap; gap: 13px 22px; margin-top: 17px; font-size: 14px; }
 .visit-block a { text-underline-offset: 4px; }
@@ -202,12 +203,12 @@ p + p { margin-top: 1em; }
   *, *::before, *::after { transition: none !important; }
 }
 
-.seasonal-notice { padding-block: 18px; background: var(--cream); color: var(--green); border-bottom: 1px solid var(--line); }
+.seasonal-notice { padding-block: 18px; background: var(--accent-red); color: var(--paper); border-bottom: 1px solid #5b2028; }
 .seasonal-inner { display: grid; grid-template-columns: minmax(185px, .75fr) minmax(0, 3.25fr); gap: 20px; align-items: center; }
 .seasonal-copy h2 { font-family: var(--body); font-size: 17px; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
 .seasonal-copy a { display: inline-block; font-size: 13px; line-height: 1.5; margin-top: 4px; text-underline-offset: 3px; }
 .seasonal-hours { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.seasonal-hours > div { padding-left: 14px; border-left: 1px solid var(--line); }
+.seasonal-hours > div { padding-left: 14px; border-left: 1px solid #f7f3e85c; }
 .seasonal-hours dt { font-size: 13px; line-height: 1.4; }
 .seasonal-hours dd { margin: 3px 0 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
 @media (max-width: 760px) {
