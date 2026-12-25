@@ -114,10 +114,12 @@ p + p { margin-top: 1em; }
 .events-header { padding-top: 16px; }
 .event { display: grid; grid-template-columns: 76px 1fr; gap: 24px; align-items: start; padding: 27px 0; border-top: 1px solid var(--line); }
 .event:last-of-type { border-bottom: 1px solid var(--line); }
+.event-dates { display: grid; gap: 12px; }
 .event-date { display: flex; flex-direction: column; align-items: center; font-size: 12px; line-height: 1.5; letter-spacing: .12em; font-weight: 600; padding-block: 3px; }
 .event-date span { font-family: var(--display); font-size: 49px; font-weight: 400; letter-spacing: -.06em; line-height: 1; }
 .event-details h3 { font-size: clamp(25px, 2.2vw, 33px); }
 .event-details p { color: var(--muted); margin-top: 10px; }
+.event-details p a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .event-details .text-link { margin-top: 15px; }
 .events-empty { padding-block: 25px; border-block: 1px solid var(--line); }
 
