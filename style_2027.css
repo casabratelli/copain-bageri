@@ -320,8 +320,6 @@ p + p { margin-top: 1em; }
 .order-hint { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 9px; }
 .order-privacy { margin-top: 20px; }
 .order-submit { width: 100%; justify-content: center; cursor: pointer; margin-top: 14px; font: 600 16px/1.5 var(--body); }
-.order-preview-note { display: none; }
-.order-form[data-netlify] .order-preview-note, .order-form.is-preview .order-preview-note { display: block; background: var(--cream); padding: 12px 14px; border-left: 3px solid #8a6743; font-size: 14px; line-height: 1.5; }
 .order-status { margin-top: 16px; background: var(--cream); border-left: 3px solid var(--green); padding: 14px; font-size: 15px; }
 .order-thanks { min-height: 52vh; max-width: 900px; padding-block: clamp(55px, 8vw, 110px); }
 .order-thanks h1 { margin-bottom: 22px; }
