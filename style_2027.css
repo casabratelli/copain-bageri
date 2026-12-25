@@ -55,7 +55,7 @@ p + p { margin-top: 1em; }
     pointer-events: none;
   }
 }
-.header-inner nav { display: flex; justify-content: center; align-items: center; gap: clamp(17px, 2.4vw, 42px); }
+.header-inner nav { display: flex; justify-content: center; align-items: center; gap: clamp(12px, 1.8vw, 30px); }
 .header-inner nav a { font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; border-bottom: 1px solid transparent; }
 .header-inner nav a:hover { border-color: currentColor; }
 .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 49px; padding: 12px 21px; border: 1px solid transparent; text-decoration: none; font-weight: 600; font-size: 14px; line-height: 1.5; transition: background .2s, color .2s, border-color .2s; }
@@ -277,4 +277,43 @@ p + p { margin-top: 1em; }
 @media (max-width: 350px) {
   .catalog-hero h1 { font-size: 41px; }
   .bakery-actions .button { width: 100%; font-size: 13px; padding-inline: 12px; }
+}
+
+
+/* Förbeställningar */
+.catalog-order-actions { margin-top: 20px; }
+.catalog-hero .catalog-order-actions .text-link { margin-top: 0; }
+.order-page { padding-block: 34px clamp(60px, 7vw, 108px); }
+.order-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(30px, 6vw, 92px); max-width: 1160px; margin-inline: auto; }
+.order-intro { padding-top: 18px; }
+.order-intro h1 { margin-bottom: 20px; font-size: clamp(45px, 4.7vw, 78px); }
+.order-intro p:not(.eyebrow) { color: var(--muted); font-size: 19px; line-height: 1.6; max-width: 480px; }
+.order-intro .text-link { margin-top: 23px; }
+.order-photo { margin-top: 30px; max-width: 470px; }
+.order-photo img { aspect-ratio: 5 / 4; object-fit: cover; object-position: center; }
+.order-form { min-width: 0; background: var(--white); border: 1px solid var(--line); padding: clamp(23px, 3.2vw, 40px); }
+.order-form h2 { font-size: clamp(31px, 3vw, 43px); margin-bottom: 26px; }
+.order-field { margin-top: 18px; }
+.order-field label { display: block; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.order-field input, .order-field textarea { display: block; width: 100%; padding: 12px 13px; border: 1px solid #aeb3a4; background: var(--paper); color: var(--ink); border-radius: 0; font: inherit; font-size: 16px; line-height: 1.45; }
+.order-field input { min-height: 48px; }
+.order-field textarea { min-height: 140px; resize: vertical; }
+.order-field input:focus, .order-field textarea:focus { outline: 2px solid #8a6743; outline-offset: 1px; }
+.order-hint { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 9px; }
+.order-privacy { margin-top: 20px; }
+.order-submit { width: 100%; justify-content: center; cursor: pointer; margin-top: 14px; font: 600 16px/1.5 var(--body); }
+.order-preview-note { display: none; }
+.order-form[data-netlify] .order-preview-note, .order-form.is-preview .order-preview-note { display: block; background: var(--cream); padding: 12px 14px; border-left: 3px solid #8a6743; font-size: 14px; line-height: 1.5; }
+.order-status { margin-top: 16px; background: var(--cream); border-left: 3px solid var(--green); padding: 14px; font-size: 15px; }
+.order-thanks { min-height: 52vh; max-width: 900px; padding-block: clamp(55px, 8vw, 110px); }
+.order-thanks h1 { margin-bottom: 22px; }
+.order-thanks > p:not(.eyebrow) { max-width: 630px; color: var(--muted); font-size: 18px; }
+.order-thanks .inline-actions { margin-top: 35px; }
+@media (max-width: 760px) {
+  .order-page { padding-top: 22px; }
+  .order-layout { grid-template-columns: 1fr; gap: 27px; }
+  .order-intro { padding-top: 0; }
+  .order-intro p:not(.eyebrow) { font-size: 17px; }
+  .order-photo { display: none; }
+  .order-form { padding: 22px 18px; }
 }

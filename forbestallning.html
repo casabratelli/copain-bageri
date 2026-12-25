@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e7">
+  <meta name="description" content="Förbeställ bröd, bullar och andra godsaker hos Copain Ateljé &amp; Bageri i Örgryte.">
+  <title>Förbeställ – Copain</title>
+  <link rel="icon" href="logo_green_clove_small.png" type="image/png">
+  <link rel="stylesheet" href="https://use.typekit.net/asf7weq.css">
+  <link rel="stylesheet" href="style_2027.css">
+</head>
+<body>
+  <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
+  <header class="site-header" id="toppen">
+    <div class="topline">
+      <a href="index.html#besok">Lillkullegatan 24, Örgryte</a>
+      <span class="topline-dot" aria-hidden="true"></span>
+      <a href="index.html#oppettider">Ordinarie öppet tors–sön 8–15</a>
+    </div>
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Copain Ateljé och Bageri – startsida">
+        <img src="copain_logo_transparent.webp" width="2048" height="1099" alt="Copain">
+      </a>
+      <nav aria-label="Huvudmeny">
+        <a href="index.html#bageriet">Bageriet</a>
+        <a href="sortiment.html">Sortiment</a>
+        <a href="forbestallning.html" aria-current="page">Förbeställ</a>
+        <a href="index.html#cafeet">Caféet</a>
+        <a href="index.html#ateljen">Ateljén</a>
+        <a href="index.html#hos-oss">På gång</a>
+        <a href="index.html#om-oss">Om oss</a>
+      </nav>
+      <a class="button button-outline header-visit" href="index.html#besok">Hitta hit</a>
+    </div>
+  </header>
+  <main class="order-page wrap" id="innehall">
+    <a class="text-link catalog-back" href="index.html">← Till startsidan</a>
+    <div class="order-layout">
+      <section class="order-intro" aria-labelledby="order-title">
+        <p class="eyebrow">Bageriet</p>
+        <h1 id="order-title">Förbeställ hos Copain.</h1>
+        <p>Vill du vara säker på att få med dig ditt favoritbröd eller något gott till fikat? Skicka en förbeställning så återkommer vi till dig.</p>
+        <a class="text-link" href="sortiment.html">Se sortiment och ingredienser</a>
+        <figure class="order-photo">
+          <img src="bilder/brod-FXT41593.webp" width="1500" height="1000" alt="Två nybakade surdegsbröd på bagarens brödspade" loading="lazy" decoding="async">
+        </figure>
+      </section>
+      <form class="order-form" id="order-form" name="forbestallningar" method="POST" action="/tack.html" data-netlify="true" data-netlify-honeypot="bot-field" aria-labelledby="form-title">
+        <h2 id="form-title">Din förbeställning</h2>
+        <p class="order-hint">Alla fält är obligatoriska.</p>
+        <p class="order-preview-note">Förhandsvisning – här kan du testa formuläret med påhittade uppgifter. Inget mail skickas ännu.</p>
+        <input type="hidden" name="subject" value="Ny förbeställning – Copain">
+        <p hidden><label>Lämna det här fältet tomt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="order-field">
+          <label for="order-name">Namn</label>
+          <input id="order-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="order-field">
+          <label for="order-email">Mail</label>
+          <input id="order-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="order-field">
+          <label for="order-phone">Telefonnummer</label>
+          <input id="order-phone" name="telefon" type="tel" autocomplete="tel" maxlength="40" required>
+        </div>
+        <div class="order-field">
+          <label for="order-message">Beställning</label>
+          <p id="order-hint" class="order-hint">Ange vad du vill beställa, antal och önskad dag och tid för hämtning.</p>
+          <textarea id="order-message" name="bestallning" rows="6" maxlength="3000" aria-describedby="order-hint" required></textarea>
+        </div>
+        <p class="order-hint order-privacy">Vi använder dina kontaktuppgifter för att kunna hantera din förbeställning. Beställningen är inte bekräftad förrän du har fått svar från oss.</p>
+        <button class="button button-primary order-submit" type="submit" id="order-submit">Skicka förbeställning</button>
+        <p class="order-status" id="order-status" role="status" tabindex="-1" hidden></p>
+      </form>
+    </div>
+  </main>
+  <div class="catalog-footer">
+    <footer class="footer wrap">
+      <a href="index.html" class="footer-brand" aria-label="Till startsidan"><img src="copain_logo_transparent.webp" width="2048" height="1099" alt="Copain"></a>
+      <p>© Copain Ateljé &amp; Bageri</p>
+      <a class="text-link" href="#toppen">Till toppen</a>
+    </footer>
+  </div>
+  <script>
+    // Netlify removes data-netlify and injects form-name when it detects the form during deployment.
+    // Do not POST to the private static preview, or imply that an email has been sent.
+    const form = document.getElementById('order-form');
+    const previewMode = form.hasAttribute('data-netlify') || !form.querySelector('input[name="form-name"]');
+    if (previewMode) {
+      form.classList.add('is-preview');
+      document.getElementById('order-submit').textContent = 'Testa formuläret';
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        const status = document.getElementById('order-status');
+        status.textContent = 'Tack! Formuläret är korrekt ifyllt. Det här är en förhandsvisning och inget mail har skickats.';
+        status.hidden = false;
+        status.focus();
+      });
+    }
+  </script>
+</body>
+</html>
