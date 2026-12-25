@@ -50,7 +50,6 @@
       <form class="order-form" id="order-form" name="forbestallningar" method="POST" action="/tack.html" data-netlify="true" data-netlify-honeypot="bot-field" aria-labelledby="form-title">
         <h2 id="form-title">Din förbeställning</h2>
         <p class="order-hint">Alla fält är obligatoriska.</p>
-        <p class="order-preview-note">Förhandsvisning – här kan du testa formuläret med påhittade uppgifter. Inget mail skickas ännu.</p>
         <input type="hidden" name="subject" value="Ny förbeställning – Copain">
         <p hidden><label>Lämna det här fältet tomt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="order-field">
@@ -84,18 +83,22 @@
     </footer>
   </div>
   <script>
-    // Netlify removes data-netlify and injects form-name when it detects the form during deployment.
-    // Do not POST to the private static preview, or imply that an email has been sent.
+    // The owner-only preview shows the same confirmation flow without sending order data.
+    // Netlify production keeps its native form submission after form detection.
     const form = document.getElementById('order-form');
-    const previewMode = form.hasAttribute('data-netlify') || !form.querySelector('input[name="form-name"]');
-    if (previewMode) {
-      form.classList.add('is-preview');
-      document.getElementById('order-submit').textContent = 'Testa formuläret';
+    const isPrivateSite = window.location.hostname === 'copain-2027-forhandsvisning.mintybike256.chatgpt.site';
+    if (isPrivateSite) {
       form.addEventListener('submit', event => {
         event.preventDefault();
         if (!form.checkValidity()) { form.reportValidity(); return; }
+        window.location.assign(form.action);
+      });
+    } else if (form.hasAttribute('data-netlify') || !form.querySelector('input[name="form-name"]')) {
+      // Do not claim a successful submission if the production form was not detected.
+      form.addEventListener('submit', event => {
+        event.preventDefault();
         const status = document.getElementById('order-status');
-        status.textContent = 'Tack! Formuläret är korrekt ifyllt. Det här är en förhandsvisning och inget mail har skickats.';
+        status.textContent = 'Det gick inte att skicka din förbeställning. Försök gärna igen senare eller kontakta oss direkt.';
         status.hidden = false;
         status.focus();
       });
