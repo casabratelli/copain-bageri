@@ -373,3 +373,20 @@ p + p { margin-top: 1em; }
   .header-inner.menu-ready .header-visit span { display: none; }
   .header-inner.menu-ready .mobile-menu-toggle { padding-inline: 9px; gap: 6px; }
 }
+
+
+/* Keep the two intentional headline lines on tablets and desktop. */
+@media (min-width: 761px) {
+  .hero {
+    grid-template-columns: minmax(0, clamp(38%, calc(57% - 12vw), 46%)) minmax(0, 1fr);
+  }
+  .hero-copy {
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .hero-copy h1 {
+    font-size: clamp(32px, 4.1vw, 65px);
+    font-size: min(clamp(47px, 4.65vw, 82px), 11.4cqi);
+    white-space: nowrap;
+  }
+}
