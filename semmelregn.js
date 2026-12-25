@@ -1,5 +1,6 @@
 /* Copain – säsongsanimation i utvecklingsversionen.
    Nyårsfyrverkerier till och med 1 januari 2027, därefter semlor.
+   Tillfälligt visas semlor även före nyår i den privata förhandsvisningen.
    Semlan är en frilagd version av illustrationen som Copain tillhandahöll. */
 (() => {
   'use strict';
@@ -10,9 +11,11 @@
   const stockholmDate = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Europe/Stockholm', year: 'numeric', month: '2-digit', day: '2-digit'
   });
-  const season = () => stockholmDate.format(new Date()) < '2027-01-02' ? 'fireworks' : 'semlor';
+  const beforeSemmelSeason = () => stockholmDate.format(new Date()) < '2027-01-02';
+  const previewSemlor = () => window.location.hostname === 'copain-2027-forhandsvisning.mintybike256.chatgpt.site' && beforeSemmelSeason();
+  const season = () => beforeSemmelSeason() && !previewSemlor() ? 'fireworks' : 'semlor';
   const seen = new Set();
-  const key = mode => 'copain-seasonal-animation-v2-' + mode;
+  const key = mode => 'copain-seasonal-animation-v2-' + mode + (previewSemlor() ? '-preview-20261225' : '');
   const hasSeen = mode => {
     try { return seen.has(mode) || sessionStorage.getItem(key(mode)) === '1'; }
     catch (_) { return seen.has(mode); }
