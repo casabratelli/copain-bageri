@@ -7,6 +7,7 @@
   const visit = header.querySelector('.header-visit');
   if (!nav || !visit) return;
   const mobile = window.matchMedia('(max-width: 900px)');
+  const english = document.documentElement.lang === 'en';
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'mobile-menu-toggle';
@@ -21,7 +22,7 @@
     header.classList.toggle('menu-open', open && mobile.matches);
     const expanded = open && mobile.matches;
     button.setAttribute('aria-expanded', String(expanded));
-    label.textContent = expanded ? 'Stäng' : 'Meny';
+    label.textContent = english ? (expanded ? 'Close' : 'Menu') : (expanded ? 'Stäng' : 'Meny');
     if (restoreFocus) button.focus();
   };
   const syncLayout = () => {
