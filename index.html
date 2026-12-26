@@ -1,143 +1,339 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Copain Bageri</title>
-    <link rel="stylesheet" href="https://use.typekit.net/asf7weq.css">
-    <link rel="stylesheet" href="style_copain_final.css">
-    <link rel="icon" href="logo_green_clove_small.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Copain Ateljé &amp; Bageri är ett hantverksbageri och café i Örgryte, Göteborg. Dagsfärskt surdegsbröd, fika, frukost, lunch och ateljé på Lillkullegatan 24.">
+  <meta name="theme-color" content="#f6f2e7">
+  <title>Hantverksbageri &amp; café i Örgryte, Göteborg | Copain</title>
+  <link rel="icon" href="logo_green_clove_small.png" type="image/png">
+  <link rel="stylesheet" href="https://use.typekit.net/asf7weq.css">
+  <link rel="stylesheet" href="style_2027.css">
+  <script defer src="mobilmeny.js"></script>
+  <script defer src="analytics.js"></script>
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="sv" href="https://copainbageri.se/">
+  <link rel="alternate" hreflang="en" href="https://copainbageri.se/en/">
+  <link rel="alternate" hreflang="x-default" href="https://copainbageri.se/">
+  <!-- hreflang:end -->
+  <!-- seo:start -->
+  <link rel="canonical" href="https://copainbageri.se/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Copain Ateljé &amp; Bageri">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:url" content="https://copainbageri.se/">
+  <meta property="og:title" content="Hantverksbageri &amp; café i Örgryte, Göteborg | Copain">
+  <meta property="og:description" content="Copain Ateljé &amp; Bageri är ett hantverksbageri och café i Örgryte, Göteborg. Dagsfärskt surdegsbröd, fika, frukost, lunch och ateljé på Lillkullegatan 24.">
+  <meta property="og:image" content="https://copainbageri.se/bilder/hero-FXT41401.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "Bakery",
+    "CafeOrCoffeeShop"
+  ],
+  "@id": "https://copainbageri.se/#copain",
+  "name": "Copain Ateljé & Bageri",
+  "url": "https://copainbageri.se/",
+  "image": [
+    "https://copainbageri.se/bilder/hero-FXT41401.webp",
+    "https://copainbageri.se/bilder/brod-FXT41593.webp",
+    "https://copainbageri.se/bilder/cafe-FXT41575.webp"
+  ],
+  "logo": "https://copainbageri.se/copain_logo_transparent.webp",
+  "telephone": "+46702991709",
+  "email": "copain@copainbageri.se",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Lillkullegatan 24",
+    "postalCode": "412 74",
+    "addressLocality": "Göteborg",
+    "addressCountry": "SE"
+  },
+  "sameAs": [
+    "https://www.instagram.com/copainbageri/"
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "08:00",
+      "closes": "15:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+      ],
+      "opens": "00:00",
+      "closes": "00:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "validFrom": "2026-12-24",
+      "validThrough": "2026-12-28",
+      "opens": "00:00",
+      "closes": "00:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "validFrom": "2026-12-29",
+      "validThrough": "2026-12-31",
+      "opens": "09:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "validFrom": "2027-01-01",
+      "validThrough": "2027-01-14",
+      "opens": "00:00",
+      "closes": "00:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "validFrom": "2027-01-15",
+      "validThrough": "2027-01-15",
+      "opens": "08:00",
+      "closes": "15:00"
+    }
+  ]
+}
+  </script>
+  <!-- seo:end -->
 </head>
 <body>
-    <!-- Header med logotype och meny -->
-    <header class="header">
-        <div class="logo">
-            <img src="copain_bageri_logo_transparent_tryck.PNG" alt="Copain Bageri Logotyp" class="header-logo">
-        </div>
-        <nav>
-            <a href="#om-oss">Om oss</a>
-            <a href="#bageriet">Bageriet</a>
-            <a href="#ateljen">Ateljén</a>
-        </nav>
-    </header>
+  <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
 
-    <!-- Hero bild -->
-    <section class="hero-picture">
-        <img src="skylt.jpg" alt="Copain Bageri Hero" class="hero-img">
+  <header class="site-header" id="toppen">
+    <div class="topline">
+      <a href="#besok">Lillkullegatan 24, Örgryte</a>
+      <span class="topline-dot" aria-hidden="true"></span>
+      <a href="#oppettider">Öppettider</a>
+      <!-- languages:start -->
+      <span class="language-switch" role="group" aria-label="Språk">
+        <span class="language-active" lang="sv" aria-current="true">SV</span><span aria-hidden="true">/</span><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a>
+      </span>
+      <!-- languages:end -->
+    </div>
+    <div class="header-inner wrap">
+      <a class="brand" href="#toppen" aria-label="Copain Ateljé och Bageri – startsida">
+        <img src="copain_logo_transparent.webp" width="2048" height="1099" alt="Copain">
+      </a>
+      <nav aria-label="Huvudmeny">
+        <a href="#bageriet">Bageriet</a>
+        <a href="sortiment.html">Sortiment</a>
+        <a href="forbestallning.html">Förbeställ</a>
+        <a href="#cafeet">Caféet</a>
+        <a href="#ateljen">Ateljén</a>
+        <a href="#hos-oss">På gång</a>
+        <a href="#om-oss">Om oss</a>
+      </nav>
+      <a class="button button-primary header-visit" href="#besok">Hitta hit <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <section class="seasonal-notice" data-last-date="2027-01-15" aria-labelledby="seasonal-title">
+    <div class="wrap seasonal-inner">
+      <div class="seasonal-copy">
+        <h2 id="seasonal-title">Avvikande öppettider</h2>
+        <a href="#oppettider">Se ordinarie öppettider <span aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="seasonal-hours">
+        <div><dt>24–28 december</dt><dd>Stängt</dd></div>
+        <div><dt>29–31 december</dt><dd>Öppet 9–14</dd></div>
+        <div><dt>1–14 januari</dt><dd>Stängt</dd></div>
+        <div><dt>Fredag 15 januari</dt><dd>Öppnar igen 8–15</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <main id="innehall">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Copain Ateljé &amp; Bageri i Örgryte</p>
+        <h1 id="hero-title">Ett kvartersbageri.<br><em>Lite mer än så.</em></h1>
+        <p class="hero-lead">Vi ville skapa ett ställe som vi själva gärna hade haft runt hörnet. Där man kan köpa nybakat bröd, äta frukost, ta en kaffe och kanske bli kvar lite längre än man tänkt. Och hitta något fint i ateljén på vägen ut.</p>
+        <div class="hero-actions">
+          <a class="text-link" href="#bageriet">Upptäck vårt bageri <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="bilder/hero-FXT41401.webp" width="1800" height="1200" alt="Genom fönstret på Copain syns nybakat bröd och bageriets ljusa interiör" fetchpriority="high">
+      </figure>
     </section>
 
-    <!-- Om oss sektion -->
-    <section id="om-oss" class="section about-section">
-        <h2>Copain Ateljé &amp; Bageri</h2>
-        <p>Copain är ett hantverksbageri och café mitt i Örgryte – men också lite mer än så. Vi bakar det vi själva gillar, serverar kaffe vi tycker är gott och fyller hyllorna med saker vi gärna hade tagit med oss hem.
-        Kom förbi på frukost, lunch eller fika, eller bara för att hämta dagens bröd.<br><br>
-        Vi håller till på Lillkullegatan, i en lokal där det bakades bröd redan på 1940-talet. Det känns fint att få fortsätta med det, på vårt sätt.<br><br>
-        <i>Copain</i> betyder kompis på franska. Det är ungefär så vi vill att det ska kännas – som ett kvartersbageri man gärna kommer tillbaka till.</p><br>
-
-        <p class="opening-hours">Öppet torsdag–söndag 8.00–15.00</p><br>
-
-    <p class="opening-hours">
-        <strong style="color: #a33333;">Öppettider under jul och nyår</strong><br>
-        22–23 december kl. 10.00–14.00 (hämtning av förbeställningar)<br>
-        24–28 december stängt<br>
-        29–31 december kl. 9.00–14.00<br>
-        1–3 januari stängt
-    </p><br>
-        <!-- <p class="opening-hours" style="color: #a33333; font-weight: 700;">
-        OBS! Den här veckan håller vi stängt torsdag och fredag 29–30 oktober.
-        Lördag och söndag har vi öppet som vanligt 8.00–15.00.
-        </p><br> -->
-        <!-- <p>Efter tre veckors sommarstängt öppnar vi igen torsdag den 13 augusti ☀️<br><br> -->
-        <p>Följ oss gärna på <a href="https://instagram.com/copainbageri" target="_blank">Instagram</a> och <a href="https://copainbageri.se/facebook" target="_blank">Facebook</a>.</p>
+    <section class="intro wrap" id="om-oss" aria-labelledby="intro-title">
+      <img class="intro-clover" src="logo_green_clove_small.png" width="645" height="609" alt="" loading="lazy">
+      <div>
+        <h2 id="intro-title">Som att komma till en kompis.</h2>
+        <p>Vi heter Karin &amp; Magnus och driver Copain tillsammans. Namnet betyder kompis på franska, och det är lite så vi vill att det ska kännas när man kommer in till oss.</p>
+        <p>Vi håller till på Lillkullegatan i en lokal där det bakades bröd redan på 1940-talet. Det känns väldigt roligt att få bygga vidare på den historien och starta ett bageri här igen.</p>
+      </div>
     </section>
 
-    <!-- Divider -->
-    <hr class="section-divider">
-
-    <!-- Bageriet sektion -->
-    <section id="bageriet" class="zigzag-section">
-        <div class="zigzag-img">
-            <img src="fika_staende.jpg" alt="Fika och bakverk hos Copain" />
+    <section class="section wrap" id="bageriet" aria-labelledby="bakery-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Bageriet</p>
+          <h2 id="bakery-title">Vi bakar det vi själva gillar.</h2>
         </div>
-        <div class="zigzag-text">
-            <h2>Bageriet</h2>
-            <p><b>Vi bakar allt från grunden, för hand och i liten skala.</b><br><br>
-            Surdegsbröd, frallor, bullar, cookies, croissanter, tebirkes och danskt rågbröd hör till sådant du oftast hittar hos oss. Vi bakar med bra råvaror, mycket smör och den tid det faktiskt tar.<br><br>
-            Sortimentet skiftar lite från vecka till vecka och med årstiderna. Något nytt dyker upp, något annat får vila ett tag – men det mesta du känner igen brukar finnas kvar.<br><br>
-            <b>Vi gör inte allt, men det vi gör vill vi göra riktigt bra.</b>
-            <!-- Veckans sortiment hittar du på <a href="https://www.instagram.com/copainbageri/" target="_blank">Instagram</a>.</p> -->
+        <p>Vi bakar våra bröd och bakverk på plats. Bröddegarna får jäsa långsamt och varje morgon fyller vi hyllorna med dagsfärskt bröd. Vi provar gärna nya recept, mjölsorter och smaker, så sortimentet förändras lite över tid.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <img src="bilder/brod-FXT41593.webp" width="1500" height="1000" alt="En bagare bär två nybakade surdegsbröd på en brödspade" loading="lazy" decoding="async">
+          <h3>Surdegsbröd</h3>
+          <p>Copain Levain, danskt rågbröd, Rågkultur, baguetter, frallor och flera andra surdegsbröd.</p>
+        </article>
+        <article class="feature">
+          <img src="bilder/bullar-FXT41418.webp" width="1500" height="1000" alt="Nybakade bullar och andra bakverk på plåtar i bageriet" loading="lazy" decoding="async">
+          <h3>Bullar &amp; viennoiserie</h3>
+          <p>Kanelbullar, kardemummabullar, croissanter, tebirkes och lite annat beroende på säsong.</p>
+        </article>
+        <article class="feature">
+          <img src="bilder/ta-med-FXT42283.webp" width="1500" height="1000" alt="Marmeladburkar, påsar och andra handplockade produkter i Copains butik" loading="lazy" decoding="async">
+          <h3>Gott att ta med</h3>
+          <p>Cookies, småkakor, marmelad och vår hemgjorda granola.</p>
+        </article>
+      </div>
+      <div class="bakery-note">
+        <p>Alla bröd och bakverk finns inte varje dag. Vill du vara säker på att få med dig något särskilt går det bra att förbeställa.</p>
+        <div class="inline-actions bakery-actions">
+          <a class="button button-primary" href="sortiment.html">Sortiment &amp; ingredienser</a>
+          <a class="button button-outline" href="forbestallning.html">Förbeställ</a>
         </div>
+      </div>
     </section>
 
-    <!-- Divider -->
-    <hr class="section-divider">
-
-    <!-- Ateljén sektion -->
-    <section id="ateljen" class="zigzag-section reverse">
-        <div class="zigzag-img">
-            <img src="dust.jpg" alt="Hantverket hos Copain" />
+    <section class="coffee" id="cafeet" aria-labelledby="coffee-title">
+      <div class="coffee-inner wrap">
+        <figure class="coffee-photo">
+          <img src="bilder/cafe-FXT41575.webp" width="1650" height="1100" alt="Gäster kring ett dukat bord med kaffe, bakverk och smörgåsar hos Copain" loading="lazy" decoding="async">
+        </figure>
+        <div class="coffee-copy">
+          <p class="eyebrow">Caféet</p>
+          <h2 id="coffee-title">Frukost, lunch<br><em>&amp; fika.</em></h2>
+          <p>Börja dagen med en nybakad ostfralla, yoghurt med vår egen granola och en riktigt god kaffe. Till lunch serverar vi bland annat våra mackor på bröd från bageriet.</p>
+          <p>Eller kom helt enkelt förbi på en kaffe och en bulle, och ta gärna med dig hunden!</p>
+          <div class="inline-actions coffee-links">
+            <a class="text-link" href="sortiment.html#cafe-sortiment">Frukost, lunch &amp; dryck</a>
+          </div>
         </div>
-        <div class="zigzag-text">
-            <h2>Ateljén</h2>
-            <p><b>Vi gillar saker med en människa bakom.</b><br><br>
-            Ateljén är vår plats för allt det där som inte är bröd. Konsthantverk, inredning, böcker, bruksföremål och annat vi stöter på och inte riktigt kan låta bli att ta hem.<br><br>
-            Vi dras till bra material, skickligt hantverk och föremål som är vackra.<br><br>
-            Här kommer också att finnas plats för sådant vi själva gör. Men exakt vad Ateljén blir tänker vi inte bestämma riktigt ännu.</p>
-        </div>
+      </div>
     </section>
 
-    <!-- Divider
-    <hr class="section-divider">
-    -->
-    <!-- Instagram sektion 
-    <section id="instagram" class="instagram-section">
-        <div class="instagram-content">
-            <h2>Instagram</h2>
-            <p>Följ oss på <a href="https://www.instagram.com/copainbageri/" target="_blank">@copainbageri</a> för de senaste nyheterna och bilderna!</p>
-            <div style="margin-top:1em;">
-                <iframe src="https://snapwidget.com/embed/1053247" 
-                    title="Instagram Feed" 
-                    class="instagram-embed" 
-                    allowtransparency="true" 
-                    frameborder="0" 
-                    scrolling="no" 
-                    style="border:none; overflow:hidden; width:100%; max-width:400px; height:200px;">
-                </iframe>
-            </div>
-        </div>
+    <section class="atelier wrap section" id="ateljen" aria-labelledby="atelier-title">
+      <div class="atelier-copy">
+        <p class="eyebrow">Ateljén</p>
+        <h2 id="atelier-title">Till dig själv eller någon du tycker om.</h2>
+        <p>I ateljén hittar du bland annat konsthantverk, inredning, böcker och blommor. Vi väljer sådant vi själva tycker om och gärna skulle ge bort i present eller ta med oss hem.</p>
+        <p>Sortimentet förändras under året, och vi tycker det är lika roligt att hitta nya saker som att lära känna människorna bakom dem.</p>
+        <a class="text-link" href="#besok">Kom förbi och upptäck <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="atelier-photo">
+        <img src="bilder/atelje-FXT41440.webp" width="1200" height="1800" alt="Ljusa butikshyllor med utvalda föremål, tryck och konsthantverk" loading="lazy" decoding="async">
+      </figure>
     </section>
-    -->
-    <!-- Footer -->
-    <footer>
-        <div class="contact-info">
-            <div class="contact-item">
-                <h4>Adress</h4>
-                <p>Lillkullegatan 24<br>412 74 Göteborg<br>(Hållplats Ekmanska)</p>
-            </div>
-            <div class="contact-item">
-                <h4>Öppettider</h4>
-                <p>tor–sön 8.00–15.00</p>
-            </div>
-            <div class="contact-item">
-                <h4>Telefon</h4>
-                <p>0702-991 709</p>
-            </div>
-            <div class="contact-item">
-                <h4>E-post</h4>
-                <p>
-                    <a href="mailto:copain@copainbageri.se">copain@copainbageri.se</a>
-                </p>
-            </div>
-            <div class="contact-item">
-                <h4>Instagram</h4>
-                <p>
-                    <a href="https://www.instagram.com/copainbageri/" target="_blank">@copainbageri</a>
-                </p>
-            </div>
+
+    <section class="events" id="hos-oss" aria-labelledby="events-title">
+      <div class="wrap events-inner">
+        <div class="events-header">
+          <p class="eyebrow">På gång hos Copain</p>
+          <h2 id="events-title">Det händer hos oss.</h2>
+          <p>Ibland händer det lite annat hos Copain. Vi ordnar bland annat vinprovningar och breathwork med gemensam frukost, och har fler idéer som vi hoppas kunna förverkliga framöver.</p>
+          <p>Hör gärna av dig via mail eller DM för frågor eller bokning.</p>
+          <a class="text-link" href="https://www.instagram.com/copainbageri/">Följ oss för nyheter <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="footer-logo-large">
-            <img src="logo_footer2.png" alt="Copain Bageri Footer Logotyp" class="footer-logo-large">
+        <div class="event-list" aria-label="Kommande evenemang">
+          <article class="event" data-last-date="2027-01-13">
+            <time class="event-date" datetime="2027-01-13"><span>13</span> JAN</time>
+            <div class="event-details">
+              <h3>Giro d’Italia – vinprovning</h3>
+              <p>Fem italienska viner och tilltugg med Nicklas från Fine Brands. Onsdag kl. 18.30.</p>
+            </div>
+          </article>
+          <article class="event" data-last-date="2027-04-14">
+            <div class="event-dates" role="group" aria-label="Datum för Breathwork &amp; Breakfast">
+              <time class="event-date" datetime="2027-01-20" data-last-date="2027-01-20"><span>20</span> JAN</time>
+              <time class="event-date" datetime="2027-03-03" data-last-date="2027-03-03"><span>3</span> MAR</time>
+              <time class="event-date" datetime="2027-04-14" data-last-date="2027-04-14"><span>14</span> APR</time>
+            </div>
+            <div class="event-details">
+              <h3>Breathwork &amp; Breakfast</h3>
+              <p>Medveten andning, återhämtning och gemensam frukost tillsammans med <a href="https://www.instagram.com/breathewithann/">@breathewithann</a>. Tre tillfällen, onsdagar 7:00-9:00.</p>
+            </div>
+          </article>
+          <p class="events-empty" hidden>Fler tillfällen meddelas snart. Följ oss gärna på Instagram.</p>
         </div>
-    </footer>
+      </div>
+    </section>
+
+    <section class="visit" id="besok" aria-labelledby="visit-title">
+      <div class="wrap visit-inner">
+        <div class="visit-main">
+          <p class="eyebrow">Hitta till oss</p>
+          <h2 id="visit-title">Välkommen<br>till Copain!</h2>
+          <address>Lillkullegatan 24<br>412 74 Göteborg<br><span>Hållplats Ekmanska</span></address>
+          <a class="button button-light" href="https://www.google.com/maps/search/?api=1&amp;query=Copain%20Atelj%C3%A9%20%26%20Bageri%2C%20Lillkullegatan%2024%2C%20G%C3%B6teborg">Öppna vägbeskrivning <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="visit-info" id="oppettider">
+          <div class="visit-block">
+            <h3>Öppettider</h3>
+            <div class="holiday-hours" data-last-date="2027-01-15">
+              <h4>Avvikande öppettider</h4>
+              <dl class="hours">
+                <div><dt>24–28 december</dt><dd>Stängt</dd></div>
+                <div><dt>29–31 december</dt><dd>9.00–14.00</dd></div>
+                <div><dt>1–14 januari</dt><dd>Stängt</dd></div>
+                <div><dt>Fredag 15 januari – öppnar igen</dt><dd>8.00–15.00</dd></div>
+              </dl>
+              <p>Från och med 15 januari gäller ordinarie öppettider.</p>
+            </div>
+            <h4>Ordinarie öppettider</h4>
+            <dl class="hours">
+              <div><dt>Torsdag–söndag</dt><dd>8.00–15.00</dd></div>
+              <div><dt>Måndag–onsdag</dt><dd>Stängt</dd></div>
+            </dl>
+          </div>
+          <div class="visit-block">
+            <h3>Hör av dig</h3>
+            <a href="tel:+46702991709">0702-991 709</a><br>
+            <a href="mailto:copain@copainbageri.se">copain@copainbageri.se</a>
+            <div class="social-links">
+              <a href="https://www.instagram.com/copainbageri/">Instagram <span aria-hidden="true">↗</span></a>
+              <a href="https://copainbageri.se/facebook">Facebook <span aria-hidden="true">↗</span></a>
+            </div>
+            <a class="visit-privacy" href="integritetspolicy.html">Integritetspolicy</a>
+          </div>
+        </div>
+      </div>
+      <footer class="footer wrap">
+        <a href="#toppen" class="footer-brand" aria-label="Till sidans början"><img src="copain_logo_transparent.webp" width="2048" height="1099" alt="Copain"></a>
+        <p>© Copain Ateljé &amp; Bageri</p>
+        <a class="text-link" href="#toppen">Till toppen <span aria-hidden="true">↑</span></a>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // Keep dated notices out of the way after their final date, using local Swedish time.
+    const today = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Stockholm', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date());
+    document.querySelectorAll('[data-last-date]').forEach(item => {
+      if (item.dataset.lastDate < today) item.hidden = true;
+    });
+    const empty = document.querySelector('.events-empty');
+    empty.hidden = !!document.querySelector('.event:not([hidden])');
+  </script>
+  <!-- Datumstyrd säsongsanimation i utvecklingsversionen. -->
+  <script defer src="semmelregn.js"></script>
 </body>
 </html>
