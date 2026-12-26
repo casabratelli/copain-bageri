@@ -14,7 +14,7 @@ import json
 import re
 import sys
 sys.dont_write_bytecode = True
-from seo_metadata import BASE, SEO_BLOCK, bakery_schema, metadata, crawl_files
+from seo_metadata import BASE, SEO_BLOCK, bakery_schema, metadata, crawl_files, canonical
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "dist" if (ROOT / "dist" / "index.html").is_file() else ROOT
@@ -131,8 +131,8 @@ def without_language(html):
     return SEO_BLOCK.sub("", ALTERNATES.sub("", SWITCH.sub("", html)))
 
 def version_links(page):
-    sv = BASE + "/" + ("" if page == "index.html" else page)
-    en = BASE + "/en/" + ("" if page == "index.html" else ROUTES[page])
+    sv = canonical(page, ROUTES)
+    en = canonical(page, ROUTES, True)
     return f'''  <!-- hreflang:start -->
   <link rel="alternate" hreflang="sv" href="{sv}">
   <link rel="alternate" hreflang="en" href="{en}">
