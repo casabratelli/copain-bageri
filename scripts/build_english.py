@@ -13,6 +13,8 @@ import argparse
 import json
 import re
 import sys
+sys.dont_write_bytecode = True
+from seo_metadata import BASE, SEO_BLOCK, bakery_schema, metadata, crawl_files
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "dist" if (ROOT / "dist" / "index.html").is_file() else ROOT
@@ -24,7 +26,6 @@ ROUTES = {
     "integritetspolicy.html": "privacy.html",
 }
 TRANSLATIONS = json.loads((ROOT / "translations/en.json").read_text(encoding="utf-8"))
-BASE = "https://copainbageri.se"
 SWITCH = re.compile(r"[ \t]*<!-- languages:start -->[\s\S]*?<!-- languages:end -->\n?")
 ALTERNATES = re.compile(r"[ \t]*<!-- hreflang:start -->[\s\S]*?<!-- hreflang:end -->\n?")
 missing = {}
@@ -127,7 +128,7 @@ class EnglishParser(HTMLParser):
         self.out.append("<!--" + data + "-->")
 
 def without_language(html):
-    return ALTERNATES.sub("", SWITCH.sub("", html))
+    return SEO_BLOCK.sub("", ALTERNATES.sub("", SWITCH.sub("", html)))
 
 def version_links(page):
     sv = BASE + "/" + ("" if page == "index.html" else page)
@@ -167,13 +168,15 @@ def main():
     parser.add_argument("--check", action="store_true", help="Fail if translations or generated pages are missing/stale")
     args = parser.parse_args()
     outputs = {}
+    schema = bakery_schema(without_language((WEB / "index.html").read_text(encoding="utf-8")))
     for page, dest in ROUTES.items():
         sv = without_language((WEB / page).read_text(encoding="utf-8"))
         p = EnglishParser(page)
         p.feed(sv)
         p.close()
-        outputs[WEB / page] = with_language(sv, page)
-        outputs[WEB / "en" / dest] = with_language("".join(p.out), page, en=True)
+        outputs[WEB / page] = metadata(with_language(sv, page), page, ROUTES, schema=schema)
+        outputs[WEB / "en" / dest] = metadata(with_language("".join(p.out), page, en=True), page, ROUTES, en=True, schema=schema)
+    outputs.update(crawl_files(WEB, ROUTES))
     if missing:
         for page, strings in missing.items():
             for value in sorted(strings):
