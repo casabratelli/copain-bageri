@@ -388,3 +388,20 @@ p + p { margin-top: 1em; }
     white-space: nowrap;
   }
 }
+
+
+/* Integritetspolicy */
+.footer-meta { display: flex; flex-direction: column; gap: 5px; }
+.footer-meta a { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.order-privacy a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.privacy-page { padding-block: 34px clamp(60px, 7vw, 108px); }
+.privacy-copy { max-width: 760px; margin-inline: auto; }
+.privacy-copy h1 { font-size: clamp(42px, 5vw, 72px); margin-bottom: 20px; overflow-wrap: anywhere; }
+.privacy-copy h2 { font-size: clamp(24px, 2.4vw, 31px); margin-block: 30px 10px; }
+.privacy-copy p { color: var(--muted); line-height: 1.65; }
+.privacy-copy a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.privacy-copy .privacy-date { font-size: 14px; margin-top: 40px; }
+@media (max-width: 760px) {
+  .privacy-page { padding-top: 22px; }
+  .privacy-copy h1 { font-size: clamp(36px, 8.5vw, 48px); }
+}
