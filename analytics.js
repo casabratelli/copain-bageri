@@ -3,7 +3,7 @@
   'use strict';
   const ID = 'G-NYBT79DPGL';
   // Enable only after the GA4 privacy settings have been confirmed.
-  const PRODUCTION_ANALYTICS_ENABLED = false;
+  const PRODUCTION_ANALYTICS_ENABLED = true;
   const KEY = 'copain-statistics-consent-v1';
   const ORDER_KEY = 'copain-order-sent-v1';
   const TTL = 180 * 24 * 60 * 60 * 1000;
