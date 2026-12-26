@@ -391,8 +391,8 @@ p + p { margin-top: 1em; }
 
 
 /* Integritetspolicy */
-.footer-meta { display: flex; flex-direction: column; gap: 5px; }
-.footer-meta a { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.visit-privacy { display: inline-block; margin-top: 20px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; opacity: .85; }
+.visit-privacy:hover, .visit-privacy:focus-visible { opacity: 1; }
 .order-privacy a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .privacy-page { padding-block: 34px clamp(60px, 7vw, 108px); }
 .privacy-copy { max-width: 760px; margin-inline: auto; }
