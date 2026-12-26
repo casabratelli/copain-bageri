@@ -11,6 +11,11 @@
   <link rel="stylesheet" href="https://use.typekit.net/asf7weq.css">
   <link rel="stylesheet" href="style_2027.css">
   <script defer src="mobilmeny.js"></script>
+  <!-- hreflang:start -->
+  <link rel="alternate" hreflang="sv" href="https://copainbageri.se/sortiment.html">
+  <link rel="alternate" hreflang="en" href="https://copainbageri.se/en/assortment.html">
+  <link rel="alternate" hreflang="x-default" href="https://copainbageri.se/sortiment.html">
+  <!-- hreflang:end -->
 </head>
 <body>
   <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
@@ -19,6 +24,11 @@
       <a href="index.html#besok">Lillkullegatan 24, Örgryte</a>
       <span class="topline-dot" aria-hidden="true"></span>
       <a href="index.html#oppettider">Se aktuella öppettider</a>
+      <!-- languages:start -->
+      <span class="language-switch" role="group" aria-label="Språk">
+        <span class="language-active" lang="sv" aria-current="true">SV</span><span aria-hidden="true">/</span><a href="en/assortment.html" lang="en" hreflang="en" aria-label="English">EN</a>
+      </span>
+      <!-- languages:end -->
     </div>
     <div class="header-inner wrap">
       <a class="brand" href="index.html" aria-label="Copain Ateljé och Bageri – startsida">
@@ -332,17 +342,19 @@
   </div>
   <script>
     const search = document.getElementById('product-search');
+    const english = document.documentElement.lang === 'en';
+    const locale = english ? 'en-GB' : 'sv-SE';
     const groups = [...document.querySelectorAll('.catalog-group')];
     const empty = document.getElementById('catalog-empty');
     const status = document.getElementById('search-status');
     document.querySelector('.catalog-search').hidden = false;
     search.addEventListener('input', () => {
-      const term = search.value.trim().toLocaleLowerCase('sv-SE');
+      const term = search.value.trim().toLocaleLowerCase(locale);
       let count = 0;
       groups.forEach(group => {
         let visible = 0;
         group.querySelectorAll('.product').forEach(product => {
-          const match = !term || product.querySelector('summary').textContent.toLocaleLowerCase('sv-SE').includes(term);
+          const match = !term || product.querySelector('summary').textContent.toLocaleLowerCase(locale).includes(term);
           product.hidden = !match;
           if (match) visible++;
         });
@@ -350,7 +362,7 @@
         count += visible;
       });
       empty.hidden = count !== 0;
-      status.textContent = term ? count + (count === 1 ? ' produkt' : ' produkter') : '';
+      status.textContent = term ? count + (english ? (count === 1 ? ' product' : ' products') : (count === 1 ? ' produkt' : ' produkter')) : '';
     });
     document.querySelectorAll('.catalog-nav a').forEach(link => {
       link.addEventListener('click', () => {
