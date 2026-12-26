@@ -421,3 +421,22 @@ p + p { margin-top: 1em; }
 @media (min-width: 761px) {
   html[lang=en] .hero-copy h1 { font-size: clamp(32px, 3.8vw, 61px); font-size: min(clamp(47px, 4.65vw, 82px), 10.3cqi); }
 }
+
+/* Optional statistics: same visual emphasis for both choices. */
+.cookie-banner {
+  position: fixed; z-index: 1200; bottom: max(14px, env(safe-area-inset-bottom)); left: 14px;
+  width: min(440px, calc(100% - 28px)); max-height: calc(100dvh - 28px); overflow: auto;
+  padding: 18px 20px; background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line); box-shadow: 0 6px 26px #162e2030;
+}
+.cookie-banner h2 { font: 400 23px/1.2 var(--display); letter-spacing: -.025em; margin: 0 0 8px; }
+.cookie-banner p { font: 400 14px/1.5 var(--body); margin: 0; color: var(--ink); }
+.cookie-banner a { text-decoration: underline; text-underline-offset: 3px; }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.cookie-choice { flex: 1 1 120px; min-height: 44px; padding: 10px 12px; background: var(--paper); color: var(--green);
+  border: 1px solid var(--green); border-radius: 0; font: 600 14px/1.25 var(--body); cursor: pointer; }
+.cookie-choice:hover { background: var(--green); color: var(--paper); }
+.cookie-choice:focus-visible, .cookie-settings:focus-visible { outline: 2px solid #b76d42; outline-offset: 3px; }
+.cookie-settings { display: block; padding: 3px 0; min-height: 28px; color: inherit; background: none;
+  border: 0; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cookie-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
