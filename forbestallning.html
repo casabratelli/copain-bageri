@@ -12,16 +12,16 @@
   <script defer src="mobilmeny.js"></script>
   <script defer src="analytics.js"></script>
   <!-- hreflang:start -->
-  <link rel="alternate" hreflang="sv" href="https://copainbageri.se/forbestallning.html">
-  <link rel="alternate" hreflang="en" href="https://copainbageri.se/en/preorder.html">
-  <link rel="alternate" hreflang="x-default" href="https://copainbageri.se/forbestallning.html">
+  <link rel="alternate" hreflang="sv" href="https://copainbageri.se/forbestallning">
+  <link rel="alternate" hreflang="en" href="https://copainbageri.se/en/preorder">
+  <link rel="alternate" hreflang="x-default" href="https://copainbageri.se/forbestallning">
   <!-- hreflang:end -->
   <!-- seo:start -->
-  <link rel="canonical" href="https://copainbageri.se/forbestallning.html">
+  <link rel="canonical" href="https://copainbageri.se/forbestallning">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Copain Ateljé &amp; Bageri">
   <meta property="og:locale" content="sv_SE">
-  <meta property="og:url" content="https://copainbageri.se/forbestallning.html">
+  <meta property="og:url" content="https://copainbageri.se/forbestallning">
   <meta property="og:title" content="Förbeställ bröd &amp; bakverk | Copain Örgryte, Göteborg">
   <meta property="og:description" content="Förbeställ bröd, bullar och andra godsaker hos Copain Ateljé &amp; Bageri i Örgryte.">
   <meta property="og:image" content="https://copainbageri.se/bilder/brod-FXT41593.webp">
@@ -110,13 +110,14 @@
     // Netlify production keeps its native form submission after form detection.
     const form = document.getElementById('order-form');
     const isPrivateSite = window.location.hostname === 'copain-2027-forhandsvisning.mintybike256.chatgpt.site';
+    const isProduction = window.location.protocol === 'https:' && ['copainbageri.se', 'www.copainbageri.se'].includes(window.location.hostname);
     if (isPrivateSite) {
       form.addEventListener('submit', event => {
         event.preventDefault();
         if (!form.checkValidity()) { form.reportValidity(); return; }
         window.location.assign(form.action);
       });
-    } else if (form.hasAttribute('data-netlify') || !form.querySelector('input[name="form-name"]')) {
+    } else if (!isProduction || form.hasAttribute('data-netlify') || !form.querySelector('input[name="form-name"]')) {
       // Do not claim a successful submission if the production form was not detected.
       form.addEventListener('submit', event => {
         event.preventDefault();
