@@ -16,7 +16,7 @@ MONTHS_SV = "januari februari mars april maj juni juli augusti september oktober
 SEO_BLOCK = re.compile(r"[ \t]*<!-- seo:start -->[\s\S]*?<!-- seo:end -->\n?")
 
 def canonical(page, routes, en=False):
-    return BASE + ("/en/" if en else "/") + ("" if page == "index.html" else routes[page] if en else page)
+    return BASE + ("/en/" if en else "/") + ("" if page == "index.html" else (routes[page] if en else page).removesuffix(".html"))
 
 def clean(value):
     return unescape(re.sub(r"<[^>]*>", "", value)).strip()
