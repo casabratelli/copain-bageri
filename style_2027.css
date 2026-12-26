@@ -278,7 +278,8 @@ p + p { margin-top: 1em; }
   .header-inner nav a { padding-block: 7px; }
 }
 @media (max-width: 760px) {
-  .bakery-actions { justify-content: flex-start; }
+  .bakery-actions { justify-content: flex-start; column-gap: 12px; }
+  .bakery-actions .button { padding-inline: 12px; }
   .catalog { padding-top: 22px; }
   .catalog-hero { grid-template-columns: 1fr; gap: 25px; }
   .catalog-hero h1 { font-size: 47px; margin-bottom: 16px; }
