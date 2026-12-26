@@ -2,12 +2,24 @@
 (() => {
   'use strict';
   const ID = 'G-NYBT79DPGL';
+  // Enable only after the GA4 privacy settings have been confirmed.
+  const PRODUCTION_ANALYTICS_ENABLED = false;
   const KEY = 'copain-statistics-consent-v1';
   const ORDER_KEY = 'copain-order-sent-v1';
   const TTL = 180 * 24 * 60 * 60 * 1000;
   const live = location.protocol === 'https:' &&
     ['copainbageri.se', 'www.copainbageri.se'].includes(location.hostname);
   const en = document.documentElement.lang === 'en';
+  const notice = document.getElementById('statistics-paused');
+  const policySection = document.getElementById('statistics-active');
+  if (live && !PRODUCTION_ANALYTICS_ENABLED) {
+    // No tag, no statistics consent banner and no analytics data on production until enabled.
+    window['ga-disable-' + ID] = true;
+    if (notice) notice.hidden = false;
+    if (policySection) policySection.hidden = true;
+    return;
+  }
+  if (notice) notice.hidden = true;
   const copy = en ? {
     heading: 'Cookies for statistics', description: 'With your permission, we use Google Analytics to understand how our website is used. You can change your choice at any time under Cookie settings.',
     policy: 'Privacy policy', settings: 'Cookie settings', allow: 'Allow statistics', deny: 'Decline', saved: 'Your choice is saved.'
@@ -39,7 +51,7 @@
   const send = (name, args = {}) => {
     if (live && tracking && choice === 'allow' && !window[disabled]) window.gtag('event', name, args);
   };
-  const isThanks = /\/(?:tack|en\/thank-you)\.html$/.test(location.pathname);
+  const isThanks = /\/(?:tack|en\/thank-you)(?:\.html)?\/?$/.test(location.pathname);
   let returnedFromOrder = false;
   if (isThanks) {
     try {
