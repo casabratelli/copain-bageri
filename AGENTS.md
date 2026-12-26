@@ -7,3 +7,10 @@
 - Svenska beställningsformuläret registreras hos Netlify; engelska formuläret använder samma formulärnamn och fält. Förhandsvisningen får inte skicka riktiga beställningar. Testa verklig Netlify-leverans inför produktionssättning.
 - Arbeta i `redesign-2027` och privat förhandsvisning. Ändra inte `main` eller produktionssätt utan uttryckligt godkännande.
 - Återställningspunkt innan språkversionen: GitHub-gren `backup-redesign-2027-before-english-2026-12-26`, Sites version 32.
+
+## SEO inför lansering
+- Samma byggkommando genererar canonical, hreflang, delningsmetadata, Bakery/CafeOrCoffeeShop JSON-LD, sitemap.xml och robots.txt för produktionsdomänen https://copainbageri.se. Redigera källtexter och generator, inte de genererade blocken manuellt.
+- Strukturerade ordinarie och avvikande öppettider läses från den svenska startsidan. Vid nya datumformat uppdateras parsern i `scripts/seo_metadata.py`; kontrollera att JSON-LD följer den synliga informationen. Ändra aldrig kontaktuppgifter eller tider enbart i metadata.
+- Sortimentet ska vara indexerbart i produktion; tack-sidorna ska alltid ha noindex och inte inkluderas i sitemap.
+- Förhandsvisningen ska förbli privat. Om Netlify branch deploys används måste de också skyddas eller få noindex; tillåt inte att utvecklingsdomäner indexeras. Kontrollera detta vid produktionssättning utan att blockera den publika produktionsdomänen.
+- Behåll befintlig `_redirects` (inklusive /facebook), gamla fungerande ankarlänkar och eventuell Google-verifiering. Kontrollera aktuellt Search Console-läge, sitemap, korrekt domän/HTTPS, robots och strukturerade data samt mät PageSpeed på den publika sidan vid lansering. Inga externa sökindex, analyser eller produktion uppdateras utan uttryckligt godkännande.
