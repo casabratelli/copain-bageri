@@ -108,7 +108,7 @@
   </div>
   <script>
     // The owner-only preview shows the same confirmation flow without sending order data.
-    // Netlify production keeps its native form submission after form detection.
+    // Netlify registers one shared form. English submissions use a separate GET for the localized confirmation.
     const form = document.getElementById('order-form');
     const isPrivateSite = window.location.hostname === 'copain-2027-forhandsvisning.mintybike256.chatgpt.site';
     const isProduction = window.location.protocol === 'https:' && ['copainbageri.se', 'www.copainbageri.se'].includes(window.location.hostname);
@@ -128,6 +128,35 @@
           : 'Det gick inte att skicka din förbeställning. Försök gärna igen senare eller kontakta oss direkt.';
         status.hidden = false;
         status.focus();
+      });
+    } else if (document.documentElement.lang === 'en') {
+      // Netlify's native POST response can reuse the Swedish form's success page.
+      // Submit the same registered form via fetch, then load the English page normally.
+      let sending = false;
+      const button = document.getElementById('order-submit');
+      const status = document.getElementById('order-status');
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (sending || !form.checkValidity()) return;
+        sending = true;
+        button.disabled = true;
+        status.textContent = 'Sending your pre-order…';
+        status.hidden = false;
+        try {
+          const response = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(new FormData(form)).toString()
+          });
+          if (!response.ok) throw new Error('Order submission failed');
+          form.dispatchEvent(new Event('copain:order-sent'));
+          window.location.assign(form.action);
+        } catch (_) {
+          sending = false;
+          button.disabled = false;
+          status.textContent = 'Your pre-order could not be sent. Please try again later or contact us directly.';
+          status.focus();
+        }
       });
     }
   </script>

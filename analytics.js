@@ -174,9 +174,16 @@
     else if (link.closest('.language-switch') && ['sv', 'en'].includes(link.hreflang)) send('language_switch', { language: link.hreflang });
   });
   const form = document.getElementById('order-form');
-  if (form) form.addEventListener('submit', event => {
-    if (live && tracking && !event.defaultPrevented && form.checkValidity()) {
+  const markOrder = () => {
+    if (live && tracking && choice === 'allow') {
       try { sessionStorage.setItem(ORDER_KEY, String(Date.now())); } catch (_) {}
     }
-  });
+  };
+  if (form) {
+    form.addEventListener('submit', event => {
+      if (!event.defaultPrevented && form.checkValidity()) markOrder();
+    });
+    // The English asynchronous flow marks the order only after a successful response.
+    form.addEventListener('copain:order-sent', markOrder);
+  }
 })();
