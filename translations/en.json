@@ -303,5 +303,10 @@
   "Ingredienser & allergener": "Ingredients & allergens",
   "Har du frågor om våra semlor eller allergener? Kontakta oss gärna innan du beställer.": "If you have questions about our semlor or allergens, please contact us before ordering.",
   "Semmelpremiär 15 januari": "Semla season starts on 15 January",
-  "Läs mer om våra semlor": "More about our semlor"
+  "Läs mer om våra semlor": "More about our semlor",
+  "Alla fält utom hämtningstid är obligatoriska.": "All fields except collection time are required.",
+  "Önskat hämtningsdatum": "Preferred collection date",
+  "Önskad hämtningstid (valfritt)": "Preferred collection time (optional)",
+  "Ingen tid angiven": "No time specified",
+  "Ange vad du vill beställa och hur många. Undvik att skriva personnummer, betalningsuppgifter eller hälsouppgifter här. Har du frågor om allergier, kontakta oss direkt.": "Please tell us what you'd like to order and how many. Avoid entering national ID numbers, payment details or health information here. If you have questions about allergies, please contact us directly."
 }

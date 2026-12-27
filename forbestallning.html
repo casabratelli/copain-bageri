@@ -71,7 +71,7 @@
       </section>
       <form class="order-form" id="order-form" name="forbestallningar" method="POST" action="/tack.html" data-netlify="true" data-netlify-honeypot="bot-field" aria-labelledby="form-title">
         <h2 id="form-title">Din förbeställning</h2>
-        <p class="order-hint">Alla fält är obligatoriska.</p>
+        <p class="order-hint">Alla fält utom hämtningstid är obligatoriska.</p>
         <input type="hidden" name="subject" value="Ny förbeställning – Copain">
         <p hidden><label>Lämna det här fältet tomt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="order-field">
@@ -86,9 +86,28 @@
           <label for="order-phone">Telefonnummer</label>
           <input id="order-phone" name="telefon" type="tel" autocomplete="tel" maxlength="40" required>
         </div>
+        <div class="order-pickup">
+          <div class="order-field">
+            <label for="order-pickup-date">Önskat hämtningsdatum</label>
+            <input id="order-pickup-date" name="hamtningsdatum" type="date" required>
+          </div>
+          <div class="order-field">
+            <label for="order-pickup-time">Önskad hämtningstid (valfritt)</label>
+            <select id="order-pickup-time" name="hamtningstid">
+              <option value="" selected>Ingen tid angiven</option>
+              <option value="08:00">08:00</option>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="12:00">12:00</option>
+              <option value="13:00">13:00</option>
+              <option value="14:00">14:00</option>
+            </select>
+          </div>
+        </div>
         <div class="order-field">
           <label for="order-message">Beställning</label>
-          <p id="order-hint" class="order-hint">Ange vad du vill beställa, antal och önskad dag och tid för hämtning. Undvik att skriva personnummer, betalningsuppgifter eller hälsouppgifter här. Har du frågor om allergier, kontakta oss direkt.</p>
+          <p id="order-hint" class="order-hint">Ange vad du vill beställa och hur många. Undvik att skriva personnummer, betalningsuppgifter eller hälsouppgifter här. Har du frågor om allergier, kontakta oss direkt.</p>
           <textarea id="order-message" name="bestallning" rows="6" maxlength="3000" aria-describedby="order-hint" required></textarea>
         </div>
         <p class="order-hint order-privacy">Copain Ateljé &amp; Bageri AB använder dina personuppgifter för att hantera din förbeställning och kontakta dig om den. Läs mer i vår <a href="integritetspolicy.html" target="_blank" rel="noopener" aria-label="Integritetspolicy (öppnas i ny flik)">integritetspolicy</a>.</p>
