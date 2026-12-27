@@ -126,7 +126,7 @@
   banner.id = 'cookie-banner';
   const status = element('span', 'cookie-status');
   status.setAttribute('role', 'status');
-  const footer = document.querySelector('.footer p');
+  const footer = document.querySelector('.footer-legal') || document.querySelector('.footer p');
   if (footer) footer.append(settings, status);
   else document.body.append(settings, status);
   document.body.append(banner);
