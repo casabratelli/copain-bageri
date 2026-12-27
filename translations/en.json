@@ -290,5 +290,10 @@
   "Googles databehandling": "Google's data processing",
   "Du kan när som helst återkalla eller ändra ditt samtycke via Kakinställningar längst ned på hemsidan. Då stoppas ny statistikinsamling och vi tar bort statistikkakorna i din webbläsare.": "You can withdraw or change your consent at any time using Cookie settings at the bottom of the website. New statistics collection will stop and we remove the statistics cookies from your browser.",
   "Vi begränsar lagringen av användar- och händelsedata för detaljerade analyser i Google Analytics till två månader. Sammanställd statistik kan sparas längre.": "We limit retention of user and event data for detailed analysis in Google Analytics to two months. Aggregated statistics may be retained longer.",
-  "Vi samlar inte in webbstatistik för närvarande.": "We are not currently collecting website statistics."
+  "Vi samlar inte in webbstatistik för närvarande.": "We are not currently collecting website statistics.",
+  "Alla fält utom hämtningstid är obligatoriska.": "All fields except collection time are required.",
+  "Önskat hämtningsdatum": "Preferred collection date",
+  "Önskad hämtningstid (valfritt)": "Preferred collection time (optional)",
+  "Ingen tid angiven": "No time specified",
+  "Ange vad du vill beställa och hur många. Undvik att skriva personnummer, betalningsuppgifter eller hälsouppgifter här. Har du frågor om allergier, kontakta oss direkt.": "Please tell us what you'd like to order and how many. Avoid entering national ID numbers, payment details or health information here. If you have questions about allergies, please contact us directly."
 }
