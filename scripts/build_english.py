@@ -21,6 +21,7 @@ WEB = ROOT / "dist" if (ROOT / "dist" / "index.html").is_file() else ROOT
 ROUTES = {
     "index.html": "index.html",
     "sortiment.html": "assortment.html",
+    "semlor.html": "semla.html",
     "forbestallning.html": "preorder.html",
     "tack.html": "thank-you.html",
     "integritetspolicy.html": "privacy.html",

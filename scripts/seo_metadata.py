@@ -100,7 +100,7 @@ def metadata(html, page, routes, en=False, schema=None):
     if page != "tack.html":
         title = clean(re.search(r"<title>(.*?)</title>",html,re.S).group(1))
         desc = clean(re.search(r'<meta name="description" content="([^"]*)"',html).group(1))
-        image = {"sortiment.html":"bilder/sortiment-FXT42342.webp","forbestallning.html":"bilder/brod-FXT41593.webp"}.get(page,"bilder/hero-FXT41401.webp")
+        image = {"sortiment.html":"bilder/sortiment-FXT42342.webp","forbestallning.html":"bilder/brod-FXT41593.webp","semlor.html":"bilder/semla-illustration.jpg"}.get(page,"bilder/hero-FXT41401.webp")
         for prop,value in [
             ("og:type","website"),("og:site_name","Copain Ateljé & Bageri"),("og:locale","en_GB" if en else "sv_SE"),
             ("og:url",url),("og:title",title),("og:description",desc),("og:image",BASE+"/"+image),
