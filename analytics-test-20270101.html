@@ -61,8 +61,7 @@
           status.textContent = 'Google-taggen har laddats. Kontrollera DebugView för att se om testhändelserna kommer fram.';
         };
         script.onerror = function () {
-          status.textContent = 'Google-taggen kunde inte laddas. Kontrollera nätverksanslutning och eventuell innehållsblockering.';
-          button.disabled = false;
+          status.textContent = 'Google-taggen kunde inte laddas. Kontrollera nätverksanslutning och eventuell innehållsblockering, och ladda sedan om sidan.';
         };
         document.head.appendChild(script);
       }, { once: true });
