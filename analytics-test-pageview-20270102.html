@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Copain – tillfälligt sidvisningstest</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f2e7; color: #173625; font: 17px/1.6 system-ui, sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 64px 24px; }
+    h1 { font: 2.2rem/1.15 Georgia, serif; }
+    button { background: #173625; color: #fff; padding: 14px 22px; border: 0; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: default; }
+    #status { margin-top: 20px; font-weight: 600; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Copain · Intern testsida</p>
+    <h1>Test 2 – sidvisning</h1>
+    <p>Den här sidan är avskild från hemsidan. Den laddar inte Google Analytics eller sätter Analytics-kakor innan du väljer att starta testet.</p>
+    <p>Genom att trycka på knappen godkänner du statistik för detta testbesök. Testhändelser skickas i felsökningsläge till Copains befintliga GA4-flöde (<code>G-NYBT79DPGL</code>) och kan förekomma i ordinarie statistik. Ingen annonsanpassning aktiveras.</p>
+    <button id="test" type="button">Godkänn statistik och starta test</button>
+    <p id="status" role="status" aria-live="polite">Inget test har startats.</p>
+    <p>Öppna DebugView i Google Analytics. Leta efter <code>page_view</code> och <code>copain_pageview_control</code>. Vi skickar båda uttryckligen i felsökningsläge.</p>
+  </main>
+  <script>
+    (function () {
+      const id = 'G-NYBT79DPGL';
+      const button = document.getElementById('test');
+      const status = document.getElementById('status');
+      button.addEventListener('click', function () {
+        button.disabled = true;
+        status.textContent = 'Laddar Google-taggen…';
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        gtag('consent', 'default', {
+          analytics_storage: 'granted',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+        gtag('js', new Date());
+        gtag('config', id, {
+          debug_mode: true,
+          send_page_view: false,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          page_location: location.origin + location.pathname,
+          page_referrer: '',
+          cookie_expires: 15552000,
+          cookie_update: false
+        });
+        gtag('event', 'page_view', { send_to: id, debug_mode: true, page_location: location.origin + location.pathname, page_title: document.title, page_referrer: '' });
+        gtag('event', 'copain_pageview_control', { send_to: id, debug_mode: true });
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+        script.onload = function () {
+          status.textContent = 'Google-taggen har laddats. Kontrollera DebugView för att se om testhändelserna kommer fram.';
+        };
+        script.onerror = function () {
+          status.textContent = 'Google-taggen kunde inte laddas. Kontrollera nätverksanslutning och eventuell innehållsblockering, och ladda sedan om sidan.';
+        };
+        document.head.appendChild(script);
+      }, { once: true });
+    })();
+  </script>
+</body>
+</html>
